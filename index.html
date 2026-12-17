@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1017"><meta name="robots" content="noindex,nofollow">
+<title>Tu parte · Blong Games</title>
+<meta name="description" content="Emma anotó a su papá en el acto del colegio. Él está en Marte. Un corto interactivo con dos finales.">
+<meta property="og:title" content="Tu parte · Un corto interactivo"><meta property="og:type" content="website">
+<meta property="og:description" content="Emma está en la Tierra. Papá está en Marte. Vos elegís cómo termina el acto.">
+<meta property="og:image" content="https://blong-games.github.io/tu-parte/media/compartir.jpg">
+<link rel="icon" type="image/svg+xml" href="estrella.svg"><link rel="stylesheet" href="estilo.css?v=1">
+<link rel="preload" href="media/portada.webp" as="image">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="star" viewBox="0 0 48 48"><path fill="currentColor" stroke="none" d="m25 3 4.8 13.8 14.6.6-11.6 9 3.7 14.2L24.4 32 12 40 16 26 5 16.7l14.2.1Z"/><path d="M18 8C9 9-1 13 1 19s14 11 26 12c10 1 19-1 20-5 1-2-1-4-4-6" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-32 24 24)"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4q0-2 2-1l13 8q1 1 0 2L8 21q-2 1-2-1Z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="small" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="shareIcon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.4 6.5-3.8m-6.5 7L15.2 17"/></symbol>
+<symbol id="rewind" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 10a9 9 0 1 1 1 7"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+</svg>
+<main id="app" data-state="home">
+<div class="cover"></div><div class="sky"></div>
+<video id="movie" playsinline preload="metadata" src="media/mensaje.mp4" aria-label="Tu parte, ficción animada en inglés" disablepictureinpicture></video>
+<header id="bar">
+ <div class="logo"><svg><use href="#star"/></svg>BLONG GAMES</div>
+ <div id="tools">
+  <button id="audio" aria-label="Silenciar"><svg><use href="#sound"/></svg></button>
+  <button id="subs" aria-label="Subtítulos en español" aria-pressed="true"><span>CC</span></button>
+  <button id="share" aria-label="Compartir el juego"><svg><use href="#shareIcon"/></svg></button>
+  <button id="expand" aria-label="Pantalla completa"><svg><use href="#full"/></svg></button>
+ </div>
+</header>
+<section id="home" class="layer">
+ <div class="copy">
+  <div class="eyebrow"><i></i> Corto interactivo</div>
+  <h1>Tu <em>parte</em><svg viewBox="0 0 350 92" aria-hidden="true"><path d="M5 85Q300 88 327 20Q330 8 300 6" fill="none" stroke="currentColor"/><path fill="currentColor" stroke="none" d="m318 18 3-16 5 14 15 2-15 4-2 15-5-14-15-1Z"/></svg></h1>
+  <p>Emma anotó a su papá en el acto del colegio.<br>Él está en Marte.</p>
+  <button class="primary" id="start"><svg><use href="#play"/></svg>Jugar</button>
+  <button class="text" id="again" hidden>Volver a la decisión</button>
+ </div>
+ <div class="foot"><div class="counter"></div><span>Audio en inglés</span></div>
+</section>
+<div class="filmtext" id="filmtext" hidden>
+ <div id="place"></div><div id="caption" aria-live="polite"></div>
+</div>
+<section id="choice" class="layer centered" hidden>
+ <div class="panel">
+  <div class="eyebrow"><i></i> Tu decisión <i></i></div>
+  <h2 tabindex="-1">¿Quién hace la parte de papá?</h2>
+  <div class="options"><button id="speaker"><kbd>1</kbd><span>Reproducir su grabación</span><b>›</b></button>
+   <button id="crowd"><kbd>2</kbd><span>Invitar al público</span><b>›</b></button></div>
+ </div>
+</section>
+<section id="result" class="layer centered" hidden>
+ <div class="panel"><div class="eyebrow"><i></i> <span id="epilogue"></span> <i></i></div>
+ <h2 id="titleEnd" tabindex="-1"></h2><div class="counter"></div>
+ <div class="actions"><button class="primary" id="chooseAgain"><svg><use href="#rewind"/></svg>Volver a elegir</button>
+ <button class="secondary" id="replay">Jugar desde el inicio</button></div>
+ </div>
+</section>
+<section class="layer centered" id="paused" hidden>
+ <div class="panel"><div class="eyebrow" id="pauseText">En pausa</div>
+ <button id="continue" class="primary"><svg><use href="#play"/></svg>Continuar</button>
+ <button id="menu" class="text">Ir al menú</button></div>
+</section>
+<div id="transport" hidden><button id="hold" aria-label="Pausar"><svg><use href="#pause"/></svg></button><progress id="progress" value="0" max="1" aria-label="Progreso del video"></progress></div>
+<div id="wait" hidden role="status">Cargando…</div>
+<div id="toast" role="status" hidden></div>
+<noscript>Activá JavaScript para jugar.</noscript>
+</main>
+<script src="juego.js?v=1"></script>
+</body></html>
